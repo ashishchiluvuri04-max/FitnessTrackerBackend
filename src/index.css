@@ -1,0 +1,395 @@
+/* ai-fitness-web/src/index.css - Professional Fitness Dark Theme */
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  background: #0a0a0a;
+  --highlight-color: #FF4444;
+  --highlight-glow: rgba(255, 68, 68, 0.3);
+  --link-color: #FFFFFF;
+  --accent-orange: #FF6B35;
+  --accent-gray: #808080;
+  --card-bg: rgba(20, 20, 20, 0.95);
+  --card-border: rgba(255, 68, 68, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0a0a0a;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+a {
+  font-weight: 500;
+  color: var(--link-color);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--highlight-color);
+}
+/* Style for inputs and buttons in the dark theme */
+input, button {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+input {
+  background: #333333;
+  border: 1px solid #555;
+  color: white;
+}
+button {
+  background: var(--highlight-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 68, 68, 0.5);
+  background: #FF5555;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Markdown Table Styling */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 20px 0;
+  background-color: #1a1a1a;
+  border: 2px solid var(--highlight-color);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 68, 68, 0.2);
+}
+
+thead {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+
+th {
+  padding: 16px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--highlight-color);
+  border-right: 1px solid #444;
+  color: var(--highlight-color);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 0.95rem;
+  background-color: #1a1a1a;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 14px;
+  border-bottom: 1px solid #333;
+  border-right: 1px solid #333;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tbody tr {
+  background-color: #111;
+  transition: all 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+tbody tr:hover {
+  background-color: #2a2a2a;
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.15);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Make first column (Day) bold */
+tbody td:first-child {
+  font-weight: bold;
+  color: var(--link-color);
+  background-color: rgba(255, 68, 68, 0.05);
+}
+
+/* Add some emphasis to table content */
+table strong {
+  color: var(--highlight-color);
+}
+
+/* Responsive table wrapper */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+/* Markdown Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--highlight-color);
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+/* Markdown Lists */
+ul, ol {
+  padding-left: 24px;
+  line-height: 1.8;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* Markdown Paragraphs */
+p {
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Markdown Code */
+code {
+  background-color: #2a2a2a;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--link-color);
+}
+
+/* Markdown Horizontal Rule */
+hr {
+  border: none;
+  border-top: 2px solid #333;
+  margin: 24px 0;
+}
+
+/* Markdown Strong/Bold */
+strong {
+  color: var(--link-color);
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--highlight-glow);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--highlight-color);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Card Styles */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0, 255, 192, 0.2);
+  border-color: var(--highlight-color);
+}
+
+/* Input Enhancements */
+input, select, textarea {
+  background: rgba(51, 51, 51, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--highlight-color);
+  box-shadow: 0 0 20px var(--highlight-glow);
+  background: rgba(51, 51, 51, 1);
+}
+
+/* Utility Classes */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+.glow {
+  animation: glow 2s infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--highlight-color) 0%, var(--accent-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid var(--highlight-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Image Styles */
+img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Smooth image loading */
+@keyframes imageLoad {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+img {
+  animation: imageLoad 0.5s ease-out;
+}
